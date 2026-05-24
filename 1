@@ -1,0 +1,30 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.interpolate import interp1d
+
+# Datos de deflexión
+x_points = np.array([0.0, 1.0, 2.0, 3.0, 4.0, 5.0])
+y_points = np.array([0.0, -1.5, -2.8, -3.0, -2.7, -2.0])
+
+# Interpolaciones
+lineal = interp1d(x_points, y_points, kind='linear')
+cuadratica = interp1d(x_points, y_points, kind='quadratic')
+cubica = interp1d(x_points, y_points, kind='cubic')
+
+# Valores para graficar
+x_vals = np.linspace(min(x_points), max(x_points), 200)
+y_lineal = lineal(x_vals)
+y_cuadratica = cuadratica(x_vals)
+y_cubica = cubica(x_vals)
+
+# Gráfica
+plt.scatter(x_points, y_points, color='red', label="Datos originales")
+plt.plot(x_vals, y_lineal, '--', label="Lineal", color="blue")
+plt.plot(x_vals, y_cuadratica, '-.', label="Cuadrática", color="green")
+plt.plot(x_vals, y_cubica, label="Cúbica", color="purple")
+plt.xlabel("Longitud (m)")
+plt.ylabel("Deflexión (mm)")
+plt.title("Interpolación segmentada - Viga")
+plt.legend()
+plt.grid()
+plt.show()
