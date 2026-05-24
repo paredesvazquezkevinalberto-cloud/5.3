@@ -1,0 +1,30 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.interpolate import interp1d
+
+# Datos de consumo
+x_points = np.array([40, 60, 80, 100, 120, 140])
+y_points = np.array([6.5, 5.8, 5.5, 5.7, 6.2, 7.0])
+
+# Interpolaciones
+lineal = interp1d(x_points, y_points, kind='linear')
+cuadratica = interp1d(x_points, y_points, kind='quadratic')
+cubica = interp1d(x_points, y_points, kind='cubic')
+
+# Valores para graficar
+x_vals = np.linspace(min(x_points), max(x_points), 200)
+y_lineal = lineal(x_vals)
+y_cuadratica = cuadratica(x_vals)
+y_cubica = cubica(x_vals)
+
+# Gráfica
+plt.scatter(x_points, y_points, color='red', label="Datos originales")
+plt.plot(x_vals, y_lineal, '--', label="Lineal", color="blue")
+plt.plot(x_vals, y_cuadratica, '-.', label="Cuadrática", color="green")
+plt.plot(x_vals, y_cubica, label="Cúbica", color="purple")
+plt.xlabel("Velocidad (km/h)")
+plt.ylabel("Consumo (L/100 km)")
+plt.title("Interpolación segmentada - Consumo de combustible")
+plt.legend()
+plt.grid()
+plt.show()
